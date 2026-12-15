@@ -105,6 +105,20 @@ ol.steps>li>*{margin:0}
 
 .note{--b:var(--cyan);background:var(--panel);padding:.9rem 1rem 1rem;display:flex;flex-direction:column;gap:.6rem;align-items:flex-start;margin:4px!important}
 .note>*{margin:0}
+.book{--b:var(--yellow);box-shadow:0 -4px 0 0 var(--b),0 4px 0 0 var(--b),-4px 0 0 0 var(--b),4px 0 0 0 var(--b);background:var(--panel);padding:1rem;display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;align-items:center;margin:4px}
+.book-cover{display:block}
+.book-cover img{display:block;width:100%;height:auto}
+.book-body{display:flex;flex-direction:column;gap:.5rem;align-items:flex-start;min-width:0}
+.book-body>*{margin:0}
+.book-t{font-family:var(--ui);font-size:14px;background:var(--yellow);color:var(--black);padding:0 .5rem}
+.book-t::before{content:"NEW · "}
+.book-name{font-family:var(--ui);font-size:20px;line-height:1.35;color:var(--yellow)}
+.book-btn{display:inline-block;font-family:var(--ui);font-size:16px;background:var(--green);color:var(--black);padding:.5rem 1rem;text-decoration:none;box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink);margin:4px}
+.book-btn:hover{background:var(--lime);color:var(--black)}
+.book-old{font-size:13px;color:var(--muted)}
+.rail-book{display:block;font-family:var(--ui);font-size:14px;background:var(--yellow);color:var(--black);padding:.45rem .6rem;text-decoration:none;text-align:center}
+.rail-book:hover{background:var(--lime);color:var(--black)}
+@media (max-width:480px){.book{grid-template-columns:5.5rem 1fr;gap:.8rem}.book-name{font-size:17px}}
 .note-t{font-family:var(--ui);font-size:14px;background:var(--cyan);color:var(--black);padding:0 .5rem}
 .note-t::before{content:"TIP · "}
 .warn{--b:var(--orange)}
@@ -218,6 +232,7 @@ h2 small{font-family:var(--ui);font-size:12px;background:var(--cyan);color:var(-
   <nav class="nav" id="nav" aria-label="강의 목차"></nav>
   <a class="switch" href="index.html">일반 버전으로 보기</a>
   <div id="gc-visits" style="font-size:.78rem;opacity:.72;text-align:center;margin-top:-.45rem"></div>
+  <a class="rail-book" href="https://kmong.com/gig/893081">전자책 개정판 구매 →</a>
 </aside>
 <div class="scrim" id="scrim"></div>
 
@@ -230,6 +245,17 @@ h2 small{font-family:var(--ui);font-size:12px;background:var(--cyan);color:var(-
   <p class="eyebrow">CHATGPT 활용 HANDS-ON</p>
   <h1>Essential 강의록</h1>
   <p class="lede">표 한 장 만들기에서 시작해 에이전트 팀으로 연구를 병렬로 돌리는 데까지, 실습 순서대로 따라 하는 강의록입니다. 왼쪽 목차에서 단계를 고르고, 노란 상자의 프롬프트를 복사해 그대로 붙여 넣으면 됩니다.</p>
+
+  <div class="book">
+    <a class="book-cover" href="https://kmong.com/gig/893081"><img src="img/book-cover-2nd.webp" alt="AI 에이전트로 하는 의학 연구 개정판 표지" width="360" height="511"></a>
+    <div class="book-body">
+      <p class="book-t">전자책 · 2026년 12월 개정판</p>
+      <p class="book-name">AI 에이전트로 하는 의학 연구</p>
+      <p>이 강의록의 실습을 책으로 풀어 쓴 개정판(2판)입니다. 198쪽.</p>
+      <a class="book-btn" href="https://kmong.com/gig/893081">개정판 구매하기 (크몽)</a>
+      <p class="book-old">2023년 초판 《ChatGPT AI로 효율적으로 논문쓰기》는 예전 내용입니다. 표지와 제목을 확인하고 개정판을 고르세요.</p>
+    </div>
+  </div>
 
   <div class="note">
     <p class="note-t">실습 순서</p>
@@ -247,8 +273,7 @@ h2 small{font-family:var(--ui);font-size:12px;background:var(--cyan);color:var(-
   </div>
   <ul>
     <li>프롬프트를 입력하면 화면이 뜨기까지 시간이 걸립니다. 결과 확인은 천천히 하시고, 주제가 바뀌면 새 창을 열어 진행하세요.</li>
-    <li>추후 강의록과 전자책으로 본인 속도에 맞게 연습하실 수 있도록 링크를 안내드리겠습니다.</li>
-    <li>전자책: <a href="https://kmong.com/gig/893081" target="_blank" rel="noopener">《AI 에이전트로 하는 의학 연구 (개정판 2판)》 크몽에서 보기</a>. 이 강의록의 실습 내용을 반영해 2026년 12월에 새로 쓴 개정판입니다.</li>
+    <li>강의가 끝난 뒤에는 이 강의록과 전자책 개정판 <a href="https://kmong.com/gig/893081" target="_blank" rel="noopener">《AI 에이전트로 하는 의학 연구》</a>로 본인 속도에 맞게 연습하실 수 있습니다.</li>
   </ul>
 
   <h2>문의</h2>
