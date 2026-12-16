@@ -838,40 +838,66 @@ USE_INSTRUCTOR_MODEL = False를 유지하고 '7. 저장한 모델을 video20 영
 
 <!-- ============ 1 TABLE 1 ============ -->
 <section class="lesson" id="table1" data-num="1" data-nav="Table 1 만들기" data-group="기초 실습" data-sub="Baseline characteristics 표를 워드로" data-track>
-  <p class="eyebrow">실습 1 <span class="tool">ChatGPT · MediStat-Table1</span></p>
+  <p class="eyebrow">실습 1 <span class="tool">ChatGPT</span></p>
   <h1>Baseline characteristics 표(Table 1) 만들기</h1>
-  <p class="lede">이제부터는 아주 쉬운 실습입니다. <strong>MediStat-Table1</strong>은 Table 1을 만들어 주는 GPT입니다. 연속형 변수와 범주형 변수를 구별해 주며, 그룹 변수만 알려 주면 표를 자동으로 만듭니다.</p>
-  <figure class="shot"><img src="img/fd44dc62.webp" alt="MediStat-Table1 GPT" loading="lazy"></figure>
+  <p class="lede">이제부터는 아주 쉬운 실습입니다. ChatGPT에 데이터 파일을 올리고 아래 프롬프트를 붙여 넣으면 Table 1이 나옵니다. 연속형 변수와 범주형 변수를 구별하고, 변수에 맞는 검정을 골라 P값까지 계산합니다.</p>
+  <div class="note">
+    <p class="note-t">바뀐 점</p>
+    <p>예전에는 MediStat-Table1, MediStat-KM이라는 맞춤 GPT를 썼습니다. 2026년 12월에 ChatGPT의 맞춤 GPT(GPTs) 기능이 종료되어, 같은 일을 시키는 프롬프트를 직접 넣는 방식으로 바꿨습니다.</p>
+  </div>
   <ol class="steps">
-    <li><p>ChatGPT를 엽니다.</p></li>
+    <li><p>ChatGPT를 열고 새 채팅을 시작합니다.</p></li>
     <li><p><strong>+</strong> 버튼을 눌러 <code>Adjusted_TVR_Survival_Data_Final.xlsx</code>를 올립니다.</p></li>
-    <li><p>엔터를 누릅니다.</p></li>
-    <li><p>그룹 변수와 각 변수가 무엇인지 물어보면 직접 지정하거나 이렇게 답합니다. 변수가 잘 정의되어 있어서 이렇게만 해도 됩니다.</p>
-      <div class="prompt"><div class="prompt-h"><span>프롬프트</span><button type="button" class="copy">복사</button></div><p class="prompt-t">알아서해봐</p></div></li>
+    <li><p>아래 프롬프트를 복사해 붙여 넣고 엔터를 누릅니다.</p>
+      <div class="prompt"><div class="prompt-h"><span>프롬프트</span><button type="button" class="copy">복사</button></div><p class="prompt-t">올린 파일로 논문용 Baseline characteristics 표(Table 1)를 만들어줘.
+- 그룹 변수는 Group이야. 그룹별 열, 전체(Total) 열, P값 열을 만들어.
+- 먼저 변수마다 연속형인지 범주형인지 판단해서 목록으로 보여줘. 0/1이나 1/2/3처럼 값이 몇 개뿐인 숫자는 범주형으로 봐.
+- 연속형은 정규성을 확인해서 정규분포면 평균 ± 표준편차와 t-test, 아니면 중앙값 (IQR)과 Mann-Whitney U test를 써.
+- 범주형은 n (%)로 쓰고 카이제곱 검정을 써. 기대빈도가 5 미만인 칸이 있으면 Fisher 정확 검정을 써.
+- TVR과 TVR_Day는 결과 변수니까 표에서 빼.
+- 결측치가 있으면 변수별 개수를 알려줘.
+- 표 아래에 변수별로 어떤 검정을 썼는지 적어.
+계산은 반드시 코드를 실행해서 하고, 추측한 숫자는 쓰지 마.</p></div></li>
+    <li><p>ChatGPT가 변수 분류를 먼저 보여 줍니다. 틀린 것이 있으면 말로 고칩니다. 예: “Dx는 범주형이야.”</p></li>
     <li><p>표가 완성되면 워드 파일을 요청합니다.</p>
       <div class="prompt"><div class="prompt-h"><span>프롬프트</span><button type="button" class="copy">복사</button></div><p class="prompt-t">워드 파일로 만들어줘.</p></div></li>
     <li><p>DOCX 파일 링크가 나오면 열어서 확인합니다.</p></li>
   </ol>
+  <div class="note">
+    <p class="note-t">내 데이터에 쓸 때</p>
+    <p>프롬프트에서 그룹 변수 이름(<code>Group</code>)과 표에서 뺄 결과 변수 이름(<code>TVR</code>, <code>TVR_Day</code>)만 내 데이터에 맞게 바꾸면 됩니다. 프롬프트를 메모장에 저장해 두고 다시 쓰세요.</p>
+  </div>
 </section>
 
 <!-- ============ 2 KM ============ -->
-<section class="lesson" id="km" data-num="2" data-nav="Kaplan-Meier 생존곡선" data-group="기초 실습" data-sub="GPT로 그리고 Colab에서 재현" data-track>
-  <p class="eyebrow">실습 2 <span class="tool">ChatGPT · MediStat-KM · Colab</span></p>
+<section class="lesson" id="km" data-num="2" data-nav="Kaplan-Meier 생존곡선" data-group="기초 실습" data-sub="ChatGPT로 그리고 Colab에서 재현" data-track>
+  <p class="eyebrow">실습 2 <span class="tool">ChatGPT · Colab</span></p>
   <h1>Kaplan-Meier 생존곡선 그리기</h1>
-  <p class="lede"><strong>MediStat-KM</strong>은 Kaplan-Meier 생존분석을 자동화하는 GPT입니다. Group, Event, Time to Event 변수만 알려 주면 생존곡선을 그리고, 두 그룹 간 Log-rank P값과 HR(95% CI)을 계산합니다.</p>
-  <figure class="shot"><img src="img/c2fd3a39.webp" alt="MediStat-KM GPT" loading="lazy"></figure>
+  <p class="lede">Kaplan-Meier 생존분석도 프롬프트 하나로 됩니다. Group, Event, Time to Event 세 변수만 알려 주면 ChatGPT가 생존곡선을 그리고, 두 그룹 간 Log-rank P값과 HR(95% CI)을 계산합니다.</p>
 
   <h2>ChatGPT에서 그리기</h2>
   <ol class="steps">
-    <li><p>ChatGPT를 엽니다.</p></li>
-    <li><p><strong>+</strong> 버튼을 눌러 <code>Adjusted_TVR_Survival_Data_Final.xlsx</code>를 올리고 엔터를 누릅니다.</p></li>
-    <li><p>그룹 변수와 각 변수가 무엇인지 물어보면 직접 지정하거나 “알아서해봐”라고 답합니다.</p></li>
-    <li><p>생존곡선이 완성됩니다.</p>
+    <li><p>ChatGPT를 열고 새 채팅을 시작합니다. 실습 1과 주제가 다르니 창을 새로 엽니다.</p></li>
+    <li><p><strong>+</strong> 버튼을 눌러 <code>Adjusted_TVR_Survival_Data_Final.xlsx</code>를 올립니다.</p></li>
+    <li><p>아래 프롬프트를 복사해 붙여 넣고 엔터를 누릅니다.</p>
+      <div class="prompt"><div class="prompt-h"><span>프롬프트</span><button type="button" class="copy">복사</button></div><p class="prompt-t">올린 파일로 Kaplan-Meier 생존분석을 해줘.
+- 그룹 변수: Group
+- 사건 변수: TVR (1이면 사건 발생, 0이면 중도절단)
+- 시간 변수: TVR_Day (단위: 일)
+- 그룹별 생존곡선을 한 그림에 그리고, 그림 아래에 number at risk 표를 넣어.
+- Log-rank P값과 Cox 회귀의 HR(95% CI)을 계산해서 그림 안에 적어.
+- 축 이름과 범례는 영어로 쓰고, 300dpi PNG 파일로 저장해줘.
+계산은 반드시 코드를 실행해서 해.</p></div></li>
+    <li><p>생존곡선이 완성됩니다. 색이나 글자 크기는 말로 고칩니다.</p>
       <figure class="shot"><img src="img/b8013c94.webp" alt="ChatGPT가 그린 Kaplan-Meier 생존곡선" loading="lazy"></figure></li>
     <li><p>같은 그림을 다시 그릴 수 있도록 코드를 받습니다.</p>
       <div class="prompt"><div class="prompt-h"><span>프롬프트</span><button type="button" class="copy">복사</button></div><p class="prompt-t">Python 코드로 줘</p></div>
       <figure class="shot"><img src="img/20f6409c.webp" alt="ChatGPT가 제공한 Python 코드" loading="lazy"></figure></li>
   </ol>
+  <div class="note">
+    <p class="note-t">내 데이터에 쓸 때</p>
+    <p>그룹, 사건, 시간 변수 이름 세 줄만 바꾸면 됩니다. 사건 변수는 어떤 값이 사건 발생인지 꼭 적어 주세요.</p>
+  </div>
 
   <h2>Colab에서 재현하기</h2>
   <ol class="steps">
